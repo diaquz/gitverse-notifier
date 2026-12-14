@@ -5,8 +5,8 @@ import (
 	"sync"
 
 	"gitverse-notifier/pkg/config"
-	"gitverse-notifier/pkg/handlers"
 	"gitverse-notifier/pkg/events"
+	"gitverse-notifier/pkg/handlers"
 	"gitverse-notifier/pkg/logger"
 	"gitverse-notifier/pkg/queue"
 	"gitverse-notifier/pkg/queue/groups"
@@ -115,6 +115,12 @@ func (p *Pipeline) Dispatch(ctx context.Context, event *events.Event) error {
 			"action", "pipeline.run", "handler", handler.Name(), "event", event.Type)
 		if !handler.Ready() {
 			logger.Warn(ctx, "handler is not configured, skipping", "action", "pipeline.run", "handler", rule.Action)
+			continue
+		}
+
+		if handler.Ignore(event, &rule) {
+			logger.Info(ctx, "action ignored",
+				"action", "pipeline.run", "hundler", rule.Action, "event", event.Type, "repository", event.Repository)
 			continue
 		}
 

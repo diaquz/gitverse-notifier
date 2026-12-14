@@ -31,6 +31,10 @@ func (a *GitverseCreateComment) Ready() bool {
 	return a.client != nil
 }
 
+func (a *GitverseCreateComment) Ignore(event *events.Event, rule *settings.ActionRule) bool {
+	return false
+}
+
 func (a *GitverseCreateComment) Run(ctx context.Context, event *events.Event, rule *settings.ActionRule) error {
 	if event.Repository == "" || event.PullRequest.Number <= 0 {
 		logger.Info(ctx, "no pull request found, skipping action",

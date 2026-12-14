@@ -23,6 +23,10 @@ func (a *UtilsLog) Ready() bool {
 	return true
 }
 
+func (a *UtilsLog) Ignore(event *events.Event, rule *settings.ActionRule) bool {
+	return false
+}
+
 func (a *UtilsLog) Run(ctx context.Context, ev *events.Event, rule *settings.ActionRule) error {
 	logger.Info(ctx, "event log",
 		"action", a.Name(),
