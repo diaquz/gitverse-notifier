@@ -15,6 +15,7 @@ type ActionRule struct {
 	State       string           `yaml:"state"`
 	CICDState   string           `yaml:"cicd_state"`
 	CICDContext string           `yaml:"cicd_context"`
+	IgnoreList  []string         `yaml:"ignore_list"`
 }
 
 func (rule *ActionRule) Allowed(event *events.Event) (allowed bool) {

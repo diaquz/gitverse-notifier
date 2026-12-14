@@ -31,6 +31,10 @@ func (a *TelegramNotify) Ready() bool {
 	return a.client != nil
 }
 
+func (a *TelegramNotify) Ignore(event *events.Event, rule *settings.ActionRule) bool {
+	return false
+}
+
 func (a *TelegramNotify) Run(ctx context.Context, event *events.Event, rule *settings.ActionRule) error {
 	name := strings.TrimSpace(rule.Template)
 	if name == "" {

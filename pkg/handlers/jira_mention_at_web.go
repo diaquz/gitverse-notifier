@@ -25,6 +25,10 @@ func (a *JiraMentionAtWeb) Ready() bool {
 	return a.client != nil
 }
 
+func (a *JiraMentionAtWeb) Ignore(event *events.Event, rule *settings.ActionRule) bool {
+	return false
+}
+
 func (a *JiraMentionAtWeb) Run(ctx context.Context, event *events.Event, rule *settings.ActionRule) error {
 	if event.PullRequest.URL == "" {
 		logger.Info(ctx, "no pull request url found, skipping action",
