@@ -3,6 +3,7 @@ package handlers
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 
 	"gitverse-notifier/pkg/events"
@@ -32,7 +33,11 @@ func (a *TelegramNotify) Ready() bool {
 }
 
 func (a *TelegramNotify) Ignore(event *events.Event, rule *settings.ActionRule) bool {
-	return false
+	if len(rule.IgnoreList) == 0 || len(event.Comment.Author.Name) == 0 {
+		return false
+	}
+
+	return slices.Contains(rule.IgnoreList, event.Comment.Author.Name)
 }
 
 func (a *TelegramNotify) Run(ctx context.Context, event *events.Event, rule *settings.ActionRule) error {
@@ -49,7 +54,7 @@ func (a *TelegramNotify) Run(ctx context.Context, event *events.Event, rule *set
 	logger.Debug(ctx, "rendered telegram message body", "action", a.Name(), "body", body)
 
 	if err := a.client.SendMessage(ctx, body); err != nil {
-		return err 
+		return err
 	}
 
 	logger.Info(ctx, "successfully sent telegram notification",

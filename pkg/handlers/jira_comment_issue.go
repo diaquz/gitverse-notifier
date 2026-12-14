@@ -3,7 +3,6 @@ package handlers
 import (
 	"context"
 	"fmt"
-	"slices"
 	"strings"
 
 	"gitverse-notifier/pkg/events"
@@ -33,11 +32,7 @@ func (a *JiraCommentIssue) Ready() bool {
 }
 
 func (a *JiraCommentIssue) Ignore(event *events.Event, rule *settings.ActionRule) bool {
-	if len(rule.IgnoreList) == 0 || len(event.Comment.Author.Name) == 0 {
-		return false
-	}
-
-	return slices.Contains(rule.IgnoreList, event.Comment.Author.Name)
+	return false
 }
 
 func (a *JiraCommentIssue) Run(ctx context.Context, event *events.Event, rule *settings.ActionRule) error {
